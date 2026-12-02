@@ -47,21 +47,21 @@
 | 字段 | 类型 | 可输入数据与校验 |
 |---|---|---|
 | 活动名称、奖励币种、打码倍数 | text / select / number | A8/A13;币种须已开通,第一版只开放USD:默认USD、暂不可更改(D127) |
-| 默认充值门槛（标准币）、默认免费比例（0–99%） | number | A3;不填不能保存;非独立参与人群筛选 |
+| 默认免费比例（0–99%） | number | A3;不填不能保存;不再设置活动默认充值门槛(KAN-1221) |
 | VIP 等级 / 周期日 | 只读标识 | 复用等级序号,按 A1/A2 完整覆盖;包括停用但仍有玩家的等级 |
 | 全额日奖 | number | 正金额,满足 A8 精度;复制后须核对币种 |
-| 充值门槛（标准币）、免费比例（%）的日级覆盖 | number / 空 | 空=继承活动默认,0 是有效值,不得视为空;按 A3 |
+| 每日充值门槛（标准币）、免费比例（%） | number / 空 | 每个在用 VIP 的 30 天门槛均必填,0 表示无需充值;免费比例仍可留空继承默认值;按 A3 |
 | 补签充值门槛（标准币）、每周期补签上限 | number | A5;其余补签规则只读说明 |
-| 连续节点额外奖励 | number | 连续 7、15、20、30 天各一项,按 A7/A8,节点天数只读 |
+| 连续节点额外奖励 | number | 每个 VIP 独立填写连续 7、15、20、30 天各一项,按 A7/A8,节点天数只读(KAN-1222) |
 | 当前 / 待生效版本、实际生效日 | 只读 | 页面上的修改保存前不生效;显示 A9 生效范围 |
 | 平台时区、平台投注模式（只读） | 只读 | 由平台提供;取数失败不默认无限制 |
 | 保存操作 | 按钮 | 点击“保存”完整校验并一次提交；没有独立预览发布流程，缺项与冲突保留输入；启停独立操作 |
 | 活动开关 | 按钮 | “安排启用 / 安排停用”,A10;确认后下一业务日生效;启用前须已保存配置,已有待生效的启停时不能再次操作(D120) |
 
-支持复制其他等级的整套 30 天配置、将第 1 天配置填充到当前等级 30 天;只改页面上未保存的内容,覆盖前确认,未填项不能静默补零。本版不提供选中任意多个日批量填值。
+支持复制其他等级的整套 30 天日奖配置及四项连续奖励、将第 1 天配置填充到当前等级 30 天(日奖、门槛和免费比例,不修改连续奖励);只改页面上未保存的内容,覆盖前确认,未填项不能静默补零。本版不提供选中任意多个日批量填值。
 编辑区逐级展示:全周期日奖全额合计、免费合计、全部节点合计、理论全额合计与示例打码量。
 补差额已包含在全额内,补签替代漏签格而非额外叠加该格全额;跨等级用户实际总额按各日快照计算。
-全活动理论单周期上界按各日最高等级金额之和加节点合计计算,不是预算承诺;没有用户规模时不显示虚假的总预算。
+全活动理论单周期上界按各日最高等级金额之和加每个节点在各等级中的最高金额之和计算,不是预算承诺;没有用户规模时不显示虚假的总预算。
 
 **原表取舍**:不保留当日/次日两套充值门槛、免费开关、未充值可领天数、七日后递减、随机宝箱或另一个每日签到活动的充值投注档位。
 本活动不提供受众设置;未来如增加渠道或人群定向,复用标签,不另建条件体系。
@@ -118,7 +118,7 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 | topUpNotice | Only for a positive partial daily reward: “If your deposits reach the target that same day, the difference is added automatically.” This is an automatic top-up of that day’s reward, not a second manual claim and not a VIP reward top-up. |
 | makeupThreshold, makeupLimit | Use the effective makeup deposit requirement and the player’s cycle quota. The server selects the earliest miss among the previous seven non-exempt days in the same cycle; do not allow arbitrary missed dates or state that the player can recover every miss. |
 | makeupRewardNotice | A positive historical free share: “Makeup pays only that day’s free portion.” A zero historical free share: “Makeup restores progress only; no bonus is paid.” Never promise the full historical daily bonus. |
-| wageringNotice | Show the shared generic wagering reminder. Daily rewards, makeup, automatic top-ups and streak bonuses may belong to different rule versions. The fixed streak nodes are 7, 15, 20 and 30; their amounts come from the cycle. |
+| wageringNotice | Show the shared generic wagering reminder. Daily rewards, makeup, automatic top-ups and streak bonuses may belong to different rule versions. The fixed streak nodes are 7, 15, 20 and 30. Their VIP rate table comes from the cycle; use the VIP level at milestone completion and keep any accepted amount unchanged. Legacy cycles keep their global rates. |
 
 ### 配置与周期(A1)
 
@@ -130,7 +130,7 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 
 当日累计成功充值达到门槛发全额;否则按免费比例发。门槛为非负标准币金额,0 表示直接全额;免费比例为 0–99 的整数,0 表示不提供免费部分。首版不设未充值可领天数。
 
-配置或来源：活动默认值,逐日可覆盖。
+配置或来源：充值门槛按 VIP × 周期日单独填写,不可留空;免费比例保留活动默认值和逐日覆盖。旧可编辑配置中留空的门槛展开为原默认值,旧全局节点金额复制到各 VIP;仅转换编辑内容,不改写已生效版本、待生效版本、周期快照及历史资金记录。转换后保存的新版本仍在下一业务日生效。
 
 ### 当天补差(A4)
 
@@ -152,13 +152,13 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 
 ### 连续节点(A7)
 
-节点固定为 7、15、20、30 天,全 VIP 共用各节点固定奖励;正金额,不另设充值门槛,自动额外发放。当前周期任一连续段达到节点即取得资格,每节点每周期仅一次;跨周期不承接连续长度。
+节点固定为 7、15、20、30 天,每个 VIP 独立配置各节点固定奖励;正金额,不另设充值门槛,自动额外发放。当前周期任一连续段达到节点即取得资格,每节点每周期仅一次;跨周期不承接连续长度。
 
-配置或来源：节点金额可配。
+配置或来源：各 VIP 的四项节点金额均为必填正金额。节点首次达成时按当时 VIP 锁定金额,之后升级不补差、不重复发放;补签连接连续段时,按补签完成并达成节点时的 VIP 计算。
 
 ### 版本(A9)
 
-页面上的修改保存前不影响线上;保存后下一个业务日生效,首次保存也遵循该规则。日奖规则按各业务日生效版本,首次领取后锁定;节点金额及其打码倍数、币种和每周期补签上限在周期建立时锁定。补签门槛取补签当日版本,当日不变。首次有玩家参与后禁止换奖励币种,不提供结束旧周期强制换币入口。
+页面上的修改保存前不影响线上;保存后下一个业务日生效,首次保存也遵循该规则。日奖规则按各业务日生效版本,首次领取后锁定;各 VIP 的节点金额表及其打码倍数、币种和每周期补签上限在周期建立时锁定;节点首次达成时从该周期锁定表取对应 VIP 金额。旧周期继续使用其原全局节点金额。补签门槛取补签当日版本,当日不变。首次有玩家参与后禁止换奖励币种,不提供结束旧周期强制换币入口。
 
 配置或来源：保存操作。
 
@@ -210,7 +210,7 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 
 输入信息：周期内已完成格与节点发奖历史。
 
-按 A7 判断当前周期所有连续段,补签可连接前后段,不只检查今天向前的长度。一次跨过多个节点分别发放未领节点;同周期另一段再次达到同节点也不重发。金额按 A9 周期快照,不随 VIP 改变。
+按 A7 判断当前周期所有连续段,补签可连接前后段,不只检查今天向前的长度。一次跨过多个节点分别发放未领节点;同周期另一段再次达到同节点也不重发。金额按 A9 周期快照中的 VIP 节点表及达成时 VIP 确定,确定后不随 VIP 改变。完整日奖或补差到账、正金额补签到帐、零金额补签完成才计入连续段。任务延迟、风控解除后的补发按原首次达成时刻恢复等级,不得使用任务执行时的新等级;保存达成时间、等级与周期配置依据。
 
 ### 发奖恢复与可追溯(4.10-R8)
 
@@ -296,7 +296,7 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 
 ### 连续奖励遇到异常时(4.10-R7)
 
-节点发奖失败不撤销日奖或补签结果,只恢复该节点奖励。
+节点发奖失败不撤销日奖或补签结果,只恢复该节点奖励。达成时的等级或原完成凭据缺失时等待核查,不得套用其他等级或当前版本。
 
 ### 发奖恢复与可追溯遇到异常时(4.10-R8)
 
@@ -357,7 +357,7 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 
 ### 连续奖励(4.10-R7)
 
-正向,补签连接两段后发放新达标节点;逆向,另一连续段重复达标不重复发奖。
+正向,补签连接两段后按补签达成时 VIP 发放新达标节点;逆向,另一连续段重复达标或发奖后升级均不重复发奖、不补差。另验收不同 VIP 四项金额独立保存、任务延迟后按原达成时 VIP 恢复及旧周期金额保持不变。
 
 ### 发奖恢复与可追溯(4.10-R8)
 
@@ -380,7 +380,7 @@ Use the [shared copy and runtime-value rules](../README.md#player-facing-rule-co
 
 - [KAN-820: Standardize activity rule copy](https://bingobox.atlassian.net/browse/KAN-820).
 
-> 名称映射:本页对应运营所称“VIP签到”,不是4.6的周/月/投注返现,也不是4.14的充值投注达标签到。开发工单:[KAN-218](https://bingobox.atlassian.net/browse/KAN-218)。
+> 名称映射:本页对应运营所称“VIP签到”,不是4.6的周/月/投注返现,也不是4.14的充值投注达标签到。本次规则调整:[KAN-1221](https://bingobox.atlassian.net/browse/KAN-1221)、[KAN-1222](https://bingobox.atlassian.net/browse/KAN-1222)。开发工单:[KAN-218](https://bingobox.atlassian.net/browse/KAN-218)。
 
 > 业务规则定稿(2026-09-08)。来源:桌面《活动明细-DESKTOP-F5J0QJR.xlsx》的「签到奖励」工作表及其三张截图、2026-09-08 业务讨论。
 > 下列规则作为实施与验收依据。奖励金额及充值门槛由运营填写,缺失禁止保存。
