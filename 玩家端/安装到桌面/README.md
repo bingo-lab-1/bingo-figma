@@ -116,7 +116,7 @@ Facebook、Instagram 等应用自带的浏览器不能安装。此时名称下�
 
 浏览器不支持一键安装，或玩家点安装后 3 秒内浏览器还没有给出一键安装时，显示三步：打开浏览器菜单，选择“Add to Home screen”或“Install app”，点“Install”确认。玩家可以点“Got it”关闭，或选择“Play in browser”。
 
-三星手机自带的 Samsung Internet 不给出一键安装，菜单也在右下角。玩家在其中点安装后立即显示它自己的三步：点右下角的菜单，选择“Add page to”再选“Home screen”，点“Add”确认。添加后从桌面图标打开，网站全屏显示。
+三星手机自带的 Samsung Internet 不给出一键安装，菜单也在右下角。玩家在其中点安装后立即显示它自己的三步：点右下角的菜单，选择“Add page to”再选“Home screen”，点“Add”确认。添加后从桌面图标打开，网站全屏显示，登录状态与 Samsung Internet 相同。从首页的安装横幅过来时，安装页直接显示这三步。
 
 ### iPhone：添加到主屏幕
 
