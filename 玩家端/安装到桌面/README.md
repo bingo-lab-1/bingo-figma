@@ -116,6 +116,8 @@ Facebook、Instagram 等应用自带的浏览器不能安装。此时名称下�
 
 浏览器不支持一键安装，或玩家点安装后 3 秒内浏览器还没有给出一键安装时，显示三步：打开浏览器菜单，选择“Add to Home screen”或“Install app”，点“Install”确认。玩家可以点“Got it”关闭，或选择“Play in browser”。
 
+三星手机自带的 Samsung Internet 不给出一键安装，菜单也在右下角。玩家在其中点安装后立即显示它自己的三步：点右下角的菜单，选择“Add page to”再选“Home screen”，点“Add”确认。添加后从桌面图标打开，网站全屏显示，登录状态与 Samsung Internet 相同。从首页的安装横幅过来时，安装页直接显示这三步。
+
 ### iPhone：添加到主屏幕
 
 iPhone 没有一键安装。玩家点“Get”后显示三步教程：点分享按钮，选择“Add to Home Screen”，点“Add”。分享按钮在不同版本的 Safari 中位置不同，教程按版本显示对应的入口；识别不出版本时按工具栏说明，并补充新版本要先点“•••”。iPhone 上的其他浏览器也按 Safari 的说法显示。玩家点“Got it”关闭教程。
@@ -194,6 +196,7 @@ iPhone 没有一键安装。玩家点“Get”后显示三步教程：点分享�
 | 安装到桌面-R5 | 从桌面图标打开；在已安装的应用里打开 PWA 链接 | 全屏显示，没有浏览器地址栏，都直接进入游戏首页，不显示安装页 |
 | 安装到桌面-R6 | 在安卓的 Facebook 应用内打开 PWA 链接，点“Install” | 转到 Chrome 并显示确认层；再点一次“Install”后完成安装 |
 | 安装到桌面-R7 | 用不支持一键安装的安卓浏览器打开 PWA 链接并点安装 | 显示三步手动安装步骤 |
+| 安装到桌面-R22 | 用三星手机的 Samsung Internet 打开 PWA 链接，点“Install”，按步骤添加 | 立即显示三步：右下角菜单，“Add page to”再“Home screen”，“Add”；桌面出现图标，从图标打开全屏显示 |
 | 安装到桌面-R8 | iPhone Safari 打开 PWA 链接，点“Get”，按教程添加 | 显示三步教程；桌面出现图标，从图标打开直接进入游戏首页 |
 | 安装到桌面-R9 | 在 iPhone 的 Facebook 应用内打开 PWA 链接 | 打开即提示先在 Safari 中打开，提供“Open in Safari”和“Play here instead” |
 | 安装到桌面-R10 | 电脑浏览器打开 PWA 链接 | 显示二维码和“Play in browser”；手机扫码后打开同一渠道的安装页 |
