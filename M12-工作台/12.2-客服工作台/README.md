@@ -8,6 +8,8 @@
 
 支持文字、图片、筛选、加急、解决及重新打开会话、重点客户标签和自动回复设置。不提供客服分配、转接或人工编辑、删除已发送消息。多名客服可同时处理同一会话。
 
+客服设置里还维护联系渠道：玩家端客服面板在“在线客服”之外是否显示 Telegram 和加入群组，以及各自跳转的链接。站外渠道只是跳转，那里的对话不进入客服工作台。
+
 ## 2. 查询与处理信息
 
 | 信息 | 含义和规则 |
@@ -52,6 +54,28 @@
 
 消息保留期固定 90 天。后台任务每天归档超期消息，玩家和工作台不再返回这些消息及其图片；重算未读并维持后续序号连续，不提供归档查看入口。图片访问地址有效 5 分钟，归档后停止签发新地址，之前已签发的地址可在有效期内继续使用。每账号每小时最多申请 30 次图片上传。
 
+### 联系渠道
+
+联系渠道在客服设置里维护，是全局配置，和自动回复、重点客户一起保存。共两个渠道，各有一个开关和一个链接：
+
+| 渠道 | 开关 | 链接的填写规则 |
+|---|---|---|
+| Telegram | 默认关闭。开启后玩家端客服面板显示 Telegram | 客服账号的链接，以 `https://t.me/` 开头并带有账号：有用户名的账号填 `https://t.me/<用户名>`，没有用户名的填 `https://t.me/+<带国家码的手机号>` |
+| 加入群组 | 默认关闭。开启后玩家端客服面板显示加入群组 | 群组或社区的链接，以 `https://` 开头。Telegram 公开群填 `https://t.me/<群名称>`，私有群填邀请链接 `https://t.me/+<邀请码>`；其他平台的群填它的 https 邀请链接 |
+
+链接去首尾空格后保存，最长 200 字符。开启渠道时链接必填；关闭渠道时链接可以留空，已填的链接保留，再次开启不用重填。只保存完整链接，不保存群号或账号 ID：Telegram 的群不能凭群号打开，只能用上面的链接进入。
+
+保存需要 `support:settings:edit`，沿用客服设置的并发规则：保存带原更新时间，其他人已保存新版本时拒绝本次保存。渠道的开关和链接随客服设置的改动前后内容记入操作日志。
+
+保存后 1 分钟内生效：之后新加载的玩家页面按新配置显示，已打开的页面在重新加载前保持原样。
+
+玩家端的表现按玩家仓库 `feat/us-ui-dev` 分支描述，玩家 `main` 不读取联系渠道：
+
+- 客服面板固定显示在线客服，已开启的渠道排在它后面，顺序固定为 Telegram、加入群组。没有开启任何渠道时只显示在线客服。
+- 点击渠道在新标签页打开它的链接，当前页面和客服面板保持不变；在合作方 App 内交给 App 在外部打开，见[合作方 App](../../玩家端/合作方App/README.md)。
+- 未登录的访客同样能看到已开启的渠道并跳转。关闭的渠道不显示，它的链接也不下发给玩家端。
+- 面板不提供“投诉”。投诉没有对应的受理流程，玩家通过在线客服反馈。
+
 ### 权限
 
 只有 `support:chat:view` 的账号显示“仅查看”，输入框禁用并提示“当前账号没有回复权限”；两项权限都有时显示“可回复”。标记已读只需要查看权限。实时推送每次下发前重新校验后台账号和权限，账号被限制或权限被移除后停止推送。
@@ -72,6 +96,12 @@
 | 地址里的会话不存在 | 消息同步失败，页面显示“玩家咨询”和“UID —”，不能成功回复 |
 | 地址里的会话存在但不在已加载的列表中 | 消息正常加载，可以回复；加载到列表前页面显示“玩家咨询”和“UID —” |
 | 暂无会话 | 列表显示“暂无玩家咨询” |
+| 开启渠道但没有填链接 | 拒绝保存，提示“启用「Telegram」前，请填写链接”，加入群组同理；原设置不变 |
+| Telegram 的链接不以 `https://t.me/` 开头，或 `https://t.me/` 后面没有账号 | 拒绝保存，提示“「Telegram」链接需以 https://t.me/ 开头”；只填用户名或 `@用户名` 同样拒绝 |
+| 加入群组的链接不以 `https://` 开头 | 拒绝保存，提示“「加入群组」链接需以 https:// 开头” |
+| 链接超过 200 字符 | 输入框限制 200 字符，服务端同样拒绝 |
+| 关闭的渠道留有不合规的链接 | 同样拒绝保存；清空链接后可以保存 |
+| 玩家端读不到联系渠道 | 客服面板只显示在线客服，页面照常打开；之后加载页面时重新读取 |
 
 ## 5. 验收场景
 
@@ -95,6 +125,14 @@
 | 12.2-R15 | 同时修改设置，或选择已停用重点标签 | 旧更新时间保存被拒绝；无效标签不能保存 |
 | 12.2-R16 | 按关键词、时间和视图筛选 | 列表与数量使用相同筛选；已解决不进入未回复、加急、重点客户视图 |
 | 12.2-R17 | 超过 90 天的消息被归档 | 双端不再展示，未读按剩余消息重算，仍可发送新消息 |
+| 12.2-R18 | 开启 Telegram 并填客服账号链接，保存后等 1 分钟，重新加载玩家页面并打开客服面板 | 保存成功；面板在在线客服后显示 Telegram，点击在新标签页打开所填链接 |
+| 12.2-R19 | 两个渠道都关闭 | 面板只显示在线客服，不显示 Telegram、加入群组和投诉 |
+| 12.2-R20 | 两个渠道都开启并各填链接 | 面板依次显示在线客服、Telegram、加入群组，各自打开自己的链接 |
+| 12.2-R21 | 关闭已填链接的渠道并保存，再打开客服设置 | 玩家端不再显示此渠道；设置里链接仍在，重新开启后不用重填 |
+| 12.2-R22 | 开启渠道但链接为空，Telegram 填其他域名或只填用户名，加入群组填非 https 链接 | 拒绝保存并提示原因，原设置不变 |
+| 12.2-R23 | 没有 `support:settings:edit` 的账号打开客服设置，或直接提交保存 | 联系渠道只读；服务端拒绝保存 |
+| 12.2-R24 | 未登录的访客打开客服面板 | 能看到已开启的渠道并跳转 |
+| 12.2-R25 | 在合作方 App 内点击已开启的渠道 | 链接交给 App 在外部打开，App 内的页面保持不变 |
 
 ## 6. 相关资料
 
@@ -102,6 +140,8 @@
 - 权限：查看和标记已读 `support:chat:view`；回复、图片上传及会话处理同时需要 `support:chat:view` 和 `support:chat:reply`；编辑客服设置需要 `support:chat:view` 和 `support:settings:edit`。功能权限与账号数据范围见[权限模型](../../M6-账号管理/6.2-角色管理/权限模型.md)。
 - 数据与责任：会话和消息归 M12；玩家身份归 M2。本页不处理资金。
 - 共用规则：[权限模型](../../M6-账号管理/6.2-角色管理/权限模型.md)。
-- Jira：[KAN-556](https://bingobox.atlassian.net/browse/KAN-556)。
+- Jira：[KAN-556](https://bingobox.atlassian.net/browse/KAN-556)；联系渠道 [KAN-848](https://bingobox.atlassian.net/browse/KAN-848)。
 
 代码依据（2026-11-16）：[后端 · support-chat.service.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/libs/support-chat/src/support-chat.service.ts)；[后端 · support-inbox.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/libs/support-chat/src/support-inbox.ts)；[后端 · support-image.service.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/libs/support-chat/src/support-image.service.ts)；[后台 · index.tsx](https://github.com/bingo-lab-1/bingo-saas-frontend/blob/30aaad66ae5d9c8875735b1448f7cc277708ac5c/apps/web/src/routes/admin/support/index.tsx)。版本与核对边界见[代码核对基线](../../00-公共约定/代码核对基线.md)。
+
+联系渠道的代码依据（2026-12-06）：[后端 · support-settings.ts](https://github.com/bingo-lab-1/bingo-backend/blob/83caef2882099639b2238cc2838955d4bdfd60f5/libs/support-chat/src/support-settings.ts)；[后端 · support-settings.rules.ts](https://github.com/bingo-lab-1/bingo-backend/blob/83caef2882099639b2238cc2838955d4bdfd60f5/apps/admin-api/src/services/support/support-settings.rules.ts)；[后台 · support-settings-modal.tsx](https://github.com/bingo-lab-1/bingo-saas-frontend/blob/20993a9524b1edba13fcc2dac628e52faf449469/apps/web/src/routes/admin/support/-components/support-settings-modal.tsx)；[玩家 feat/us-ui-dev · customer-support-panel.tsx](https://github.com/bingo-lab-1/bingo-frontend/blob/1a95e22025406c95712ef623b0784eb8b8a7f023/apps/web/components/features/customer-support/customer-support-panel.tsx)；[玩家 feat/us-ui-dev · support-channels.ts](https://github.com/bingo-lab-1/bingo-frontend/blob/1a95e22025406c95712ef623b0784eb8b8a7f023/apps/web/app/%5Blocale%5D/_lib/support-channels.ts)。
