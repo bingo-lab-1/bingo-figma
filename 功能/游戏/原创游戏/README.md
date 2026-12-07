@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 侧边栏 **Casino** 分组中的 8 个游戏，路径为 `/casino/games/{game}`，侧边栏按 Ctrl+B 或 ⌘+B 打开；游戏页底部工具栏的公平性弹窗；公平性说明页 `/provably-fair/overview` |
 | 后台入口 | 无独立页面；开关和维护见[游戏与厂家](../游戏与厂家/README.md)，投注明细见[交易与投注记录](../../资金/交易与投注记录/README.md) |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后台 main@80ba9b7d；后端 main@2f7a9d1c |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6 |
 
 ## 目标
 

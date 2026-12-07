@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 账户页 `/account`：底部导航栏的 **Account**；设置页 `/account/settings`：账户页的头像、名称和 **Settings**；奖励规则页 `/account/settings/rules`：设置页奖励横幅的 **Rules** |
 | 后台入口 | 无 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后端 main@2f7a9d1c |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后端 main@7a0979b6 |
 
 ## 目标
 

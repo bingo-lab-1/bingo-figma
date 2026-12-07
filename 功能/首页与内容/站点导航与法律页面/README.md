@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 使用主布局的页面：页头、底部导航栏、网站页脚，以及按 Ctrl+B 或 ⌘+B 打开的侧边栏；条款与条件页 `/docs/teams-and-conditions` 和隐私政策页 `/docs/privacy-policy`（注册页和安装页的链接）；负责任博彩页 `/docs/responsible-gambling`（没有入口）；404 页面和出错页面 |
 | 后台入口 | 无；Logo 和网站名称见[网站信息](../网站信息/README.md) |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后端 main@2f7a9d1c |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后端 main@7a0979b6 |
 
 ## 目标
 

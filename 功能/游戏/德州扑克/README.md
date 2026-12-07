@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/casino/games/texas`：侧边栏 **Bingo Poker**；`/casino/games/texas/{牌桌编号}`：在牌桌列表点击牌桌，直接打开链接会回到牌桌列表 |
 | 后台入口 | 无 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后台 main@80ba9b7d；后端 main@2f7a9d1c；德州服务 main@6817c3d |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6；德州服务 main@6817c3d |
 
 ## 目标
 

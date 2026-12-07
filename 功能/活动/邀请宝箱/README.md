@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/invite-chest`（含 `/invite-chest/friends`、`/invite-chest/rewards`、`/invite-chest/rules`）；侧边栏的 **Invite & Earn**；账户中心、游戏列表页和首页的邀请宝箱入口；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为邀请宝箱的入口 |
 | 后台入口 | **活动管理 > 邀请宝箱** |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后台 main@80ba9b7d；后端 main@2f7a9d1c |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6 |
 
 ## 目标
 
@@ -180,7 +180,8 @@
 - 邀请区显示“Your invite code”和邀请码；没有邀请码时显示“—”，**Copy** 和 **Share invite** 不可点击。
 - 玩家点击 **Copy** 复制邀请码，成功后按钮变为“Copied”；复制失败时显示“Could not copy the code. Please try again.”。
 - 玩家点击 **Share invite** 分享邀请链接，链接为当前站点首页加邀请码参数（`/?code={inviteCode}`）。设备支持系统分享时打开系统分享面板，分享标题为“Invite & Earn”；不支持时复制链接并显示“Invite link copied.”。分享或复制失败时显示“Could not share the invitation. Please try again.”；玩家取消分享时不显示提示。
-- 邀请区显示当前配置对新好友的条件：以“New direct friends”开头，后接冒号和条件，多个条件之间用“AND”连接。充值门槛显示为“Deposit amount”、比较符和金额，例如 `New direct friends: Deposit amount ≥ $19.99`。有效好友标签的条件不显示。
+- 邀请区显示当前配置对新好友的条件：以“New direct friends”开头，后接冒号和条件，多个条件之间用“AND”连接。充值门槛显示为“Deposit amount”、比较符和金额，例如 `New direct friends: Deposit amount ≥ $19.99`。配置没有充值门槛时不显示这一行。
+- 系统向玩家端只提供配置中的 **有效邀请充值门槛（USD）**，不提供有效好友标签的条件、匹配方式和计算时区。当前配置和每名好友注册时的配置都是如此，所以邀请区、好友页和规则页只显示充值门槛（R8、R14）。
 - 活动已停用时，邀请区显示“New invitations are paused. Existing friends and rewards continue under their original rules.”。邀请码和分享照常可用，但停用期间注册的好友不被接纳（R4）。
 - 好友打开邀请链接后创建账号（包括系统自动创建的游客账号）时，系统按链接中的邀请码绑定邀请关系，见[注册与登录](../../账号/注册与登录/README.md)。好友的注册时间即账号创建时间。已有账号的玩家不能再成为好友。
 
@@ -291,7 +292,7 @@
 
 - 标题“Your invited friends”和统计（与邀请宝箱页相同）。
 - 当前配置有充值门槛时，显示“Meet all conditions”和条件，例如 `Deposit amount (Cumulative) ≥ $19.99`。
-- 好友列表不显示不接纳和退款已排除的好友，按注册时间从新到旧排列，每页 25 名。每行显示“Friend {friend}”（`{friend}` 为“***”加好友用户 ID 的后 4 位）、状态和原因；这名好友的配置有充值门槛时，可展开“View applicable conditions”查看这名好友注册时的条件。
+- 好友列表不显示不接纳和退款已排除的好友，按注册时间从新到旧排列，每页 25 名。每行显示“Friend {friend}”（`{friend}` 为“***”加好友玩家 ID 的后 4 位）、状态和原因；这名好友的配置有充值门槛时，可展开“View applicable conditions”查看这名好友注册时配置的充值门槛。
 - 好友超过 25 名时显示翻页：**Previous**、当前页码和 **Next**。
 - 没有好友时显示“No accepted friends yet.”。
 - 底部说明“Only direct friends invited while this activity accepts invitations count.”。
@@ -478,7 +479,7 @@
 
 - 玩家点击 **Rules** 打开规则页 `/invite-chest/rules`。页头标题为“Rules”，正文先显示“Invite & Earn”和标题“{activity} rules”，`{activity}` 为“Invite & Earn”。
 - 玩家所属运营商保存过配置时，规则页先显示两节当前配置的内容：
-  - “Qualifying conditions”：“Meet all conditions”和当前配置对新好友的条件，例如 `Deposit amount (Cumulative) ≥ $19.99`。配置没有充值门槛时不显示这一节。
+  - “Qualifying conditions”：“Meet all conditions”和当前配置的充值门槛，例如 `Deposit amount (Cumulative) ≥ $19.99`。配置没有充值门槛时不显示这一节。
   - “Rewards”：“Reward per qualifying friend: {amount}. Rewarded friend limit: {count}.”，`{amount}` 为每位有效好友基础彩金，`{count}` 为每位邀请人奖励人数上限；每个里程碑档位一行“{count} qualifying friends: {amount}.”，档位人数为 1 时 friends 用单数。
 - 之后固定显示 6 节，内容不随配置变化，见[文案](#文案)。
 - 规则页的提示：未登录时为“Sign in to see your current limits and rewards.”；读取中为“Loading current rules…”；读取出错时为“Rules could not be loaded. Please retry.”和 **Retry**；没有当前配置时为“No current offer is available.”。
@@ -758,7 +759,7 @@
 | --- | --- |
 | 后台的 **活动名称** 在玩家端不显示，邀请宝箱页、规则页、到账弹窗和各入口固定显示“Invite & Earn” | 未决定 |
 | 后台的 **活动说明** 在玩家端任何位置都不显示 | 未决定 |
-| 玩家端只显示充值门槛，不显示有效好友标签的条件；好友达到门槛后仍可能因标签条件不满足而显示“Not yet qualified”。规则页却写“Reward amounts and qualifying conditions are shown on this page.” | 未决定 |
+| 系统不向玩家端提供有效好友标签的条件，玩家端只显示充值门槛；好友达到门槛后仍可能因标签条件不满足而显示“Not yet qualified”。规则页却写“Reward amounts and qualifying conditions are shown on this page.” | 未决定 |
 | 不接纳的好友（活动未启用时注册、邀请人不属于参与标签、注册时标签不可用等）不出现在邀请人的好友列表中，邀请人看不到原因；邀请人不属于任一参与标签时，玩家端照常显示邀请码和分享按钮 | 未决定 |
 | 好友注册时有效好友标签或参与标签不可用（例如正在“重算中”），这名好友永久不被接纳，标签恢复后也不重新判断 | 未决定 |
 | **邀请人参与标签（任一命中）** 只列出状态为“启用”的标签。已保存的参与标签之后不再是“启用”时，页面不显示它，运营无法取消勾选，保存时提示“请选择启用且条件可用的组合标签”；只有把 **邀请人范围** 改为“全部用户”才能保存 | 未决定 |

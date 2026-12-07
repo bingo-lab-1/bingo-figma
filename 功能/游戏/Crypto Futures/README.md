@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/crypto`（币种列表页）、`/crypto/{name}`（交易页）；侧边栏 **Crypto Futures** 分组 |
 | 后台入口 | 无 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后台 main@80ba9b7d；后端 main@2f7a9d1c；合约服务 main@104e162 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6；合约服务 main@104e162 |
 
 ## 目标
 

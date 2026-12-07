@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/scratch-card`；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为刮刮乐的入口 |
 | 后台入口 | **活动管理 > 充值活动配置 > 刮刮乐** |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后台 main@80ba9b7d；后端 main@2f7a9d1c |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6 |
 
 ## 目标
 

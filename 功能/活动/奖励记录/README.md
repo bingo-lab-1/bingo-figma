@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 奖励记录页 `/account/rewards`：各活动页页头的 **History**、领取结果中的入口（见 R7），统计页的“Rewards received” |
 | 后台入口 | 无 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@52552bff；后台 main@80ba9b7d；后端 main@2f7a9d1c |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6 |
 
 ## 目标
 
