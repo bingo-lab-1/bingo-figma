@@ -71,7 +71,7 @@
 
 **上面的 USDC 合约地址用于导入代币，不是用户充值地址。** 接收地址必须从当前测试用户的充值页面获取。同一用户在同一网络使用同一个充值地址。
 
-Crypto 入金只开放已配置的 ERC-20 代币，测试 ETH 不能入金。链上交易成功后，平台仍需达到弹窗显示的确认数（Required network confirmations）等入账条件。后台新增 Sepolia 网络时模板默认 12 个确认；2026-11-02 记录的 dev 配置为 3 个确认、最小入金额 0，不能作为当前环境保证，以弹窗显示为准。入账规则见 [Crypto 入金](../M5-财务管理/5.14-Crypto入金/README.md)，网络、代币合约及最小入金额等配置见 [Crypto 配置](../M5-财务管理/5.15-Crypto配置中心/README.md)。
+Crypto 入金只开放已配置的 ERC-20 代币，测试 ETH 不能入金。链上交易成功后，平台仍需达到弹窗显示的确认数（Required network confirmations）等入账条件。后台新增 Sepolia 网络时模板默认 12 个确认；2026-11-02 记录的 dev 配置为 3 个确认、最小入金额 0，不能作为当前环境保证，以弹窗显示为准。入账规则见[充值](../功能/资金/充值/README.md)，网络、代币合约和最小入金额等配置见[支付通道与币种](../功能/资金/支付通道与币种/README.md)。
 
 ## 5. 常见问题
 
@@ -80,10 +80,10 @@ Crypto 入金只开放已配置的 ERC-20 代币，测试 ETH 不能入金。链
 | 钱包找不到 Sepolia | 在网络列表开启“显示测试网络”，再选择 Sepolia |
 | 有 USDC，但转账提示手续费不足 | 给发起转账的钱包领取测试 ETH；USDC 余额不能代替 SepoliaETH 支付 Gas |
 | 导入 USDC 后余额为 0 | 核对钱包账户、网络和合约地址；仅导入代币不会获得余额，需接收团队提供的该合约测试 USDC |
-| 取充值地址时提示“账号尚未绑定充值运营商，请联系客服” | 当前测试用户的渠道没有绑定推广商，换用已绑定推广商的测试账号，或请团队调整渠道配置 |
+| 取充值地址时提示“账号尚未绑定充值运营商，请联系客服” | 当前测试用户的渠道没有绑定推广商，换用已绑定推广商的测试账号，或由团队调整渠道配置 |
 | 水龙头无法领取 | 按页面提示检查登录状态和领取限制，或向团队申请测试 ETH |
 | 链上成功，平台还未入账 | 核对网络、代币合约、充值地址、最小入金额及确认进度，并将交易哈希与测试用户信息提供给开发排查 |
 
 返回[仓库首页](../README.md)。
 
-代码依据（2026-11-16）：[后端 · crypto-deposit.service.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/apps/worker/src/services/crypto/crypto-deposit.service.ts)；[玩家 main · crypto-deposit.tsx](https://github.com/bingo-lab-1/bingo-frontend/blob/07ca7406f3b0241b0960a6d7e7282f618ec460c3/apps/web/components/features/crypto-deposit/crypto-deposit.tsx)；[链索引 · internal](https://github.com/bingo-lab-1/bingo-chain-indexer/tree/679264450bd77477970c08deb9e30d1ee29b2502/internal)。版本与核对边界见[代码核对基线](../00-公共约定/代码核对基线.md)。
+代码依据（2026-11-16）：[后端 · crypto-deposit.service.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/apps/worker/src/services/crypto/crypto-deposit.service.ts)；[玩家 main · crypto-deposit.tsx](https://github.com/bingo-lab-1/bingo-frontend/blob/07ca7406f3b0241b0960a6d7e7282f618ec460c3/apps/web/components/features/crypto-deposit/crypto-deposit.tsx)；[链索引 · internal](https://github.com/bingo-lab-1/bingo-chain-indexer/tree/679264450bd77477970c08deb9e30d1ee29b2502/internal)。
