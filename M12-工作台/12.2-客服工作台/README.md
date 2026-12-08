@@ -8,7 +8,7 @@
 
 支持文字、图片、筛选、加急、解决及重新打开会话、重点客户标签和自动回复设置。不提供客服分配、转接或人工编辑、删除已发送消息。多名客服可同时处理同一会话。
 
-客服设置里还维护联系渠道：玩家端客服面板在“在线客服”之外是否显示 Telegram 和加入群组，以及各自跳转的链接。站外渠道只是跳转，那里的对话不进入客服工作台。
+客服设置里还维护联系渠道：玩家端客服面板在“在线客服”之外是否显示 Telegram 和加入群组、各自跳转的链接，以及面板上每个入口名称下方的描述。站外渠道只是跳转，那里的对话不进入客服工作台。
 
 ## 2. 查询与处理信息
 
@@ -65,13 +65,24 @@
 
 链接去首尾空格后保存，最长 200 字符。开启渠道时链接必填；关闭渠道时链接可以留空，已填的链接保留，再次开启不用重填。只保存完整链接，不保存群号或账号 ID：Telegram 的群不能凭群号打开，只能用上面的链接进入。
 
-保存需要 `support:settings:edit`，沿用客服设置的并发规则：保存带原更新时间，其他人已保存新版本时拒绝本次保存。渠道的开关和链接随客服设置的改动前后内容记入操作日志。
+面板上在线客服、Telegram、加入群组三个入口的名称下方各有一行描述，在客服设置的“入口描述”里按玩家端语言（英文、中文）分别填写。描述去首尾空格后保存，每种语言最多 60 个字符，可以换行；某种语言留空时，玩家用此语言浏览不显示这一行，不用其他语言代替。从未保存过描述时，后台和玩家端都使用默认描述：
+
+| 入口 | 英文默认描述 | 中文默认描述 |
+|---|---|---|
+| 在线客服 | In-app support with instant answers, 24/7 | 应用内即时解答，全天候为你服务 |
+| Telegram | Chat with our support team on Telegram | 通过 Telegram 联系我们的客服团队 |
+| 加入群组 | Join our official community | 加入我们的官方社区 |
+
+英文默认描述分两行显示，分别在 with、support、official 之后换行。入口名称、图标、面板标题和问候语是固定文案，不在后台配置。
+
+保存需要 `support:settings:edit`，沿用客服设置的并发规则：保存带原更新时间，其他人已保存新版本时拒绝本次保存。渠道的开关、链接和入口描述随客服设置的改动前后内容记入操作日志。
 
 保存后 1 分钟内生效：之后新加载的玩家页面按新配置显示，已打开的页面在重新加载前保持原样。
 
 玩家端的表现按玩家仓库 `feat/us-ui-dev` 分支描述，玩家 `main` 不读取联系渠道：
 
 - 客服面板固定显示在线客服，已开启的渠道排在它后面，顺序固定为 Telegram、加入群组。没有开启任何渠道时只显示在线客服。
+- 每个入口名称下方显示后台填写的描述，按玩家浏览的语言显示；此语言的描述为空时不显示这一行。关闭的渠道连同描述一起不显示。
 - 点击渠道在新标签页打开它的链接，当前页面和客服面板保持不变；在合作方 App 内交给 App 在外部打开，见[合作方 App](../../玩家端/合作方App/README.md)。
 - 未登录的访客同样能看到已开启的渠道并跳转。关闭的渠道不显示，它的链接也不下发给玩家端。
 - 面板不提供“投诉”。投诉没有对应的受理流程，玩家通过在线客服反馈。
@@ -100,8 +111,11 @@
 | Telegram 的链接不以 `https://t.me/` 开头，或 `https://t.me/` 后面没有账号 | 拒绝保存，提示“「Telegram」链接需以 https://t.me/ 开头”；只填用户名或 `@用户名` 同样拒绝 |
 | 加入群组的链接不以 `https://` 开头 | 拒绝保存，提示“「加入群组」链接需以 https:// 开头” |
 | 链接超过 200 字符 | 输入框限制 200 字符，服务端同样拒绝 |
+| 描述超过 60 个字符 | 输入框限制每种语言 60 个字符；服务端同样拒绝，提示“「Telegram」描述每种语言最多 60 个字符”，在线客服、加入群组同理 |
+| 描述只填了一种语言 | 可以保存；用另一种语言浏览的玩家看不到这一行描述 |
+| 后台读取玩家端语言失败 | 入口描述处显示失败原因，可“重试”；读取成功前不能保存客服设置 |
 | 关闭的渠道留有不合规的链接 | 同样拒绝保存；清空链接后可以保存 |
-| 玩家端读不到联系渠道 | 客服面板只显示在线客服，页面照常打开；之后加载页面时重新读取 |
+| 玩家端读不到联系渠道 | 客服面板只显示在线客服，且不显示描述，页面照常打开；之后加载页面时重新读取 |
 
 ## 5. 验收场景
 
@@ -133,6 +147,10 @@
 | 12.2-R23 | 没有 `support:settings:edit` 的账号打开客服设置，或直接提交保存 | 联系渠道只读；服务端拒绝保存 |
 | 12.2-R24 | 未登录的访客打开客服面板 | 能看到已开启的渠道并跳转 |
 | 12.2-R25 | 在合作方 App 内点击已开启的渠道 | 链接交给 App 在外部打开，App 内的页面保持不变 |
+| 12.2-R26 | 改写三个入口的英文和中文描述，其中一条带换行，保存后等 1 分钟，分别在英文和中文页面重新打开客服面板 | 各入口名称下方显示对应语言的新描述，换行保留 |
+| 12.2-R27 | 清空一个入口的英文描述，中文保留，保存后在英文和中文页面打开客服面板 | 英文页面此入口不显示描述行，中文页面照常显示 |
+| 12.2-R28 | 某种语言的描述超过 60 个字符，或提交英文、中文以外的语言 | 拒绝保存并提示原因，原设置不变 |
+| 12.2-R29 | 从未保存过描述时打开客服设置和玩家端客服面板 | 都显示默认描述 |
 
 ## 6. 相关资料
 
@@ -145,3 +163,5 @@
 代码依据（2026-11-16）：[后端 · support-chat.service.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/libs/support-chat/src/support-chat.service.ts)；[后端 · support-inbox.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/libs/support-chat/src/support-inbox.ts)；[后端 · support-image.service.ts](https://github.com/bingo-lab-1/bingo-backend/blob/9ec8c3000e21a8fcb68753baf548559b409d3e93/libs/support-chat/src/support-image.service.ts)；[后台 · index.tsx](https://github.com/bingo-lab-1/bingo-saas-frontend/blob/30aaad66ae5d9c8875735b1448f7cc277708ac5c/apps/web/src/routes/admin/support/index.tsx)。版本与核对边界见[代码核对基线](../../00-公共约定/代码核对基线.md)。
 
 联系渠道的代码依据（2026-12-06）：[后端 · support-settings.ts](https://github.com/bingo-lab-1/bingo-backend/blob/83caef2882099639b2238cc2838955d4bdfd60f5/libs/support-chat/src/support-settings.ts)；[后端 · support-settings.rules.ts](https://github.com/bingo-lab-1/bingo-backend/blob/83caef2882099639b2238cc2838955d4bdfd60f5/apps/admin-api/src/services/support/support-settings.rules.ts)；[后台 · support-settings-modal.tsx](https://github.com/bingo-lab-1/bingo-saas-frontend/blob/20993a9524b1edba13fcc2dac628e52faf449469/apps/web/src/routes/admin/support/-components/support-settings-modal.tsx)；[玩家 feat/us-ui-dev · customer-support-panel.tsx](https://github.com/bingo-lab-1/bingo-frontend/blob/1a95e22025406c95712ef623b0784eb8b8a7f023/apps/web/components/features/customer-support/customer-support-panel.tsx)；[玩家 feat/us-ui-dev · support-channels.ts](https://github.com/bingo-lab-1/bingo-frontend/blob/1a95e22025406c95712ef623b0784eb8b8a7f023/apps/web/app/%5Blocale%5D/_lib/support-channels.ts)。
+
+入口描述的代码依据（2026-12-07）：[后端 · support-settings.ts](https://github.com/bingo-lab-1/bingo-backend/blob/ee37b634395b06ee20f6e6b2b89ce0aaf6011709/libs/support-chat/src/support-settings.ts)；[后端 · support-settings.rules.ts](https://github.com/bingo-lab-1/bingo-backend/blob/ee37b634395b06ee20f6e6b2b89ce0aaf6011709/apps/admin-api/src/services/support/support-settings.rules.ts)；[后台 · support-descriptions-field.tsx](https://github.com/bingo-lab-1/bingo-saas-frontend/blob/87bac5c3046b8d8498d5383e705aefaa15714224/apps/web/src/routes/admin/support/-components/support-descriptions-field.tsx)；[玩家 feat/us-ui-dev · customer-support-panel.tsx](https://github.com/bingo-lab-1/bingo-frontend/blob/9e860e833db2aab5a3b6da69d0287ca45c3d0ec7/apps/web/components/features/customer-support/customer-support-panel.tsx)。
