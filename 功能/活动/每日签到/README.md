@@ -287,7 +287,7 @@ VIP0 的规则如下：
 - 每笔按净额（到账本金减去已成功冲正的金额）计入，按这笔充值自己的 USD 换算折合 USD 后相加。全额冲正的充值不计入。
 - 当天的充值中有付款时间还没核实或 USD 换算还没完成的，或当天有已受理、还在结算的支付订单时，当天充值视为核对中。
 
-玩家能签到的条件：已参与、今天还没签到、活动已启用、账号未被封禁、有 VIP 等级、玩家的 VIP 等级在当前配置中、当天充值不在核对中、签到能领到大于 0 的奖励。满足时签到按钮显示“Check in · Claim {amount}”，`{amount}` 为按当天充值能领到的金额。
+玩家能签到的条件：已参与、今天还没签到、活动已启用、账号未被封禁、有 VIP 等级、玩家的 VIP 等级在当前配置中、当天充值不在核对中、签到能领到大于 0 的奖励。满足这些条件时，签到按钮在能领全额时显示“Check in · Claim {amount}”，其他情况显示“Claim {amount}”；`{amount}` 为按当天充值能领到的金额。
 
 系统按以下顺序校验签到请求，遇到第一个不通过的条件即拒绝，今日奖励区块下方显示对应提示：
 
@@ -425,17 +425,17 @@ VIP0 的规则如下：
 
 - 金额：已到账时为今天到账的合计，处理中时为处理中的金额，其他情况为签到能领到的金额。
 - 访客和没有 VIP 等级的玩家看到预览：金额标签为“Free reward preview”，说明为“For reference. Claim eligibility is checked separately.”，不显示下面的操作说明。预览金额按 VIP0 的日奖计算，没有配置 VIP0 时按配置中最低 VIP 等级计算。
-- 还没参与的玩家，今日奖励按自己 VIP 等级的第 1 天计算。玩家的 VIP 等级不在当前配置中时，今日奖励和日历按配置中最低 VIP 等级的金额显示；已参与的玩家此时看不到提示，签到按钮显示“Check in · Claim {amount}”，`{amount}` 为“—”，不可点击。
+- 还没参与的玩家，今日奖励按自己 VIP 等级的第 1 天计算。玩家的 VIP 等级不在当前配置中时，今日奖励和日历按配置中最低 VIP 等级的金额显示；已参与的玩家此时看不到提示，签到按钮显示“Claim {amount}”，`{amount}` 为“—”，不可点击。
 - 金额不是全额时，右侧显示“Full reward”、当天的全额日奖和“With {amount} in deposits today”，`{amount}` 为当天的充值门槛。
 - 全额已到账时显示明细：“Check-in reward”和签到发放的金额；补差到账时加一行“Automatic top-up”和补差金额；最后一行“Today’s reward”为“Complete”。
 - 其他情况显示充值进度：“Today’s deposits”和“{deposit} / {threshold}”，按 USD 显示；门槛为 0 时进度为满格。充值在核对中时金额显示“—”，下方显示“Deposit details are being verified.”。
 
 操作说明（只对有 VIP 等级的已登录玩家显示）如下：
 
-- 签到处理中：“Your request is being confirmed. Please do not submit another check-in.”。
+- 签到处理中：不显示。
 - 免费部分已到账，补差处理中或在核对：“Deposit target met. Your {amount} top-up is being verified and credited.”，`{amount}` 为补差金额。
 - 可领全额：“Deposit target met. Check in to claim your full reward.”。
-- 活动已启用、账号未被封禁、充值不在核对中、充值还没达到门槛时：签到前显示“After check-in, deposit {deposit} more today to receive +{amount} automatically.”，免费部分到账后显示“Deposit {deposit} more today to receive +{amount} automatically.”。`{deposit}` 为还差的充值金额（USD），`{amount}` 为全额与免费部分的差额。
+- 活动已启用、账号未被封禁、充值不在核对中、充值还没达到门槛时：签到前显示“After claiming, deposit {deposit} more today to receive +{amount} automatically.”，免费部分到账后显示“Deposit {deposit} more today to receive +{amount} automatically.”。`{deposit}` 为还差的充值金额（USD），`{amount}` 为全额与免费部分的差额。
 
 区块中的提示按以下顺序取第一条：
 
@@ -458,7 +458,8 @@ VIP0 的规则如下：
 | 还没参与 | “Join this promotion” | 参与活动（R6） |
 | 今天已签到 | “Checked in today” | 不可点击 |
 | 签到处理中，或有保存的请求 | “Checking your reward…” | 不可点击 |
-| 其他 | “Check in · Claim {amount}” | 满足 R8 的签到条件时提交签到，否则不可点击 |
+| 能领全额 | “Check in · Claim {amount}” | 满足 R8 的签到条件时提交签到，否则不可点击 |
+| 其他 | “Claim {amount}” | 满足 R8 的签到条件时提交签到，否则不可点击 |
 
 今日奖励到账后（免费部分或全额），主按钮变为：全额已到账时显示“Checked in today”（前面带对勾），补差处理中或在核对时显示“Confirming your top-up…”，都不可点击；其他情况显示“Deposit {amount} for full reward”，满足上面操作说明中显示还差充值的条件时可点击，打开充值页 `/account/deposit`。今日奖励还没到账、不在处理中、玩家有 VIP 等级且满足同样条件时，主按钮下方加一个 **Deposit {amount} for full reward**。`{amount}` 为还差的充值金额（USD）。
 
@@ -510,7 +511,8 @@ VIP0 的规则如下：
 
 | 奖励 | 标题 | 说明 |
 | --- | --- | --- |
-| 日奖 | “Check-in complete” | 今天领的是免费部分且充值还没达到门槛时，显示“Deposit {deposit} more today to receive +{amount} automatically.” |
+| 日奖，领的是全额 | “Check-in complete” | 无 |
+| 日奖，领的是免费部分 | “Free reward received” | 充值还没达到门槛时，显示“Deposit {deposit} more today to receive +{amount} automatically.” |
 | 补差 | “Your top-up is here” | “Your deposit target was met. The remaining reward was credited automatically.”；另显示“Total received today”和今天到账的合计 |
 | 补签 | “Missed day restored” | “The historical free reward was credited. Your repaired day counts toward your streak.” |
 
@@ -522,7 +524,7 @@ VIP0 的规则如下：
 
 - 页头标题为“Reward details”，右侧为 **History**。
 - 页面显示来源（同回执）、标题、带正号的金额，以及“Status”和“Credited”。节点奖励的标题为“{day}-day streak bonus”。
-- 说明：日奖和节点奖励为“Your check-in reward was credited to your bonus balance.”，补差和补签同回执的说明。
+- 说明：日奖和节点奖励为“The reward was credited to your bonus balance.”，补差和补签同回执的说明。
 - 只能查看自己已到账的奖励。奖励不存在、不属于当前玩家或还没到账时，显示“This reward is unavailable. Return to History to check your records.”。
 - 未登录时显示“Log in to check in”“See your personal 30-day calendar, daily rewards and streak progress.”和 **Log in**，点击打开登录注册弹窗。加载中显示“Checking your eligibility”“Loading today’s deposits, rewards and check-in status.”和不可点击的“Checking…”。读取失败时显示 R14 中读取签到状态失败的内容，**Try again** 重新读取。
 
@@ -604,8 +606,8 @@ VIP0 的规则如下：
 | 未参与 | 符合参与条件、还没参与 | 提示“Join to start your personal 30-day cycle.”，按钮“Join this promotion” |
 | 充值核对中 | 当天充值在核对中 | 充值进度显示“—”和“Deposit details are being verified.”；提示“Financial facts are being verified, not treated as zero.”；签到和补签不可点击 |
 | 没有今日报价 | 读不到今天的奖励配置 | 提示和按钮均为“Today's reward configuration is not available. Please refresh later.”，按钮不可点击 |
-| 等级未配置 | 已参与的玩家的 VIP 等级不在当前配置中 | 今日奖励和日历按配置中最低 VIP 等级的金额显示，没有提示；按钮“Check in · Claim {amount}”的 `{amount}` 为“—”，不可点击 |
-| 可签到 | 满足 R8 的签到条件 | 按钮“Check in · Claim {amount}”；充值没达到门槛时另有 **Deposit {amount} for full reward** |
+| 等级未配置 | 已参与的玩家的 VIP 等级不在当前配置中 | 今日奖励和日历按配置中最低 VIP 等级的金额显示，没有提示；按钮“Claim {amount}”的 `{amount}` 为“—”，不可点击 |
+| 可签到 | 满足 R8 的签到条件 | 能领全额时按钮“Check in · Claim {amount}”；充值没达到门槛时按钮“Claim {amount}”，另有 **Deposit {amount} for full reward** |
 | 签到处理中 | 签到已受理，奖励还没到账 | 右上角“Processing…”，按钮“Checking your reward…”不可点击 |
 | 已签到 | 今天的日奖已到账 | 见 R14 的今日奖励区块；全额已到账时按钮为“Checked in today”（前面带对勾） |
 | 结果未知 | 签到或补签没有得到明确结果 | 显示“Your claim result is not confirmed yet. Please check its status again.”和 **Check or retry saved request** |
@@ -651,10 +653,9 @@ VIP0 的规则如下：
 | 到账明细 | “Complete” | 全额已到账 |
 | 充值进度 | “Today’s deposits” | 全额还没到账 |
 | 充值进度 | “Deposit details are being verified.” | 当天充值在核对中 |
-| 操作说明 | “Your request is being confirmed. Please do not submit another check-in.” | 签到处理中 |
 | 操作说明 | “Deposit target met. Your {amount} top-up is being verified and credited.” | 免费部分已到账，补差处理中或在核对 |
 | 操作说明 | “Deposit target met. Check in to claim your full reward.” | 可领全额 |
-| 操作说明 | “After check-in, deposit {deposit} more today to receive +{amount} automatically.” | 签到前，充值还没达到门槛 |
+| 操作说明 | “After claiming, deposit {deposit} more today to receive +{amount} automatically.” | 签到前，充值还没达到门槛 |
 | 操作说明 | “Deposit {deposit} more today to receive +{amount} automatically.” | 免费部分已到账，充值还没达到门槛 |
 | 提示 | “Your account cannot accept new rewards at this time.” | 账号处于封禁状态 |
 | 提示 | “This activity has not been published yet.” | 从未保存过配置 |
@@ -669,7 +670,8 @@ VIP0 的规则如下：
 | 主按钮 | “Join this promotion” | 还没参与 |
 | 主按钮 | “Checked in today” | 今天已签到、今日奖励区块没有到账金额 |
 | 主按钮 | “Checking your reward…” | 签到处理中或有保存的请求 |
-| 主按钮 | “Check in · Claim {amount}” | 其他情况 |
+| 主按钮 | “Check in · Claim {amount}” | 其他情况，能领全额 |
+| 主按钮 | “Claim {amount}” | 其他情况，不能领全额 |
 | 主按钮 | “Confirming your top-up…” | 补差处理中或在核对 |
 | 充值按钮 | “Deposit {amount} for full reward” | 充值还没达到门槛 |
 | 区块底部 | “Next check-in · {date}, 00:00” | 全额已到账 |
@@ -756,7 +758,8 @@ VIP0 的规则如下：
 | 补签确认框说明 | “This makeup restores progress only. No money or wagering obligation will be created. Confirm?” | 补签金额为 0 |
 | 补签确认框按钮 | “Confirm progress-only makeup” | 补签金额为 0 |
 | 补签确认框按钮 | “Cancel” | 打开补签确认框 |
-| 到账回执标题 | “Check-in complete” | 日奖到账 |
+| 到账回执标题 | “Check-in complete” | 全额日奖到账 |
+| 到账回执标题 | “Free reward received” | 免费部分到账 |
 | 到账回执标题 | “Your top-up is here” | 补差到账 |
 | 到账回执标题 | “Missed day restored” | 补签到账 |
 | 到账回执来源 | “{activity} · Day {day}” | 能确定周期日 |
@@ -770,7 +773,7 @@ VIP0 的规则如下：
 | 奖励详情页标题 | “{day}-day streak bonus” | 节点奖励 |
 | 奖励详情页 | “Status” | 读到奖励 |
 | 奖励详情页 | “Credited” | 读到奖励 |
-| 奖励详情页说明 | “Your check-in reward was credited to your bonus balance.” | 日奖或节点奖励 |
+| 奖励详情页说明 | “The reward was credited to your bonus balance.” | 日奖或节点奖励 |
 | 奖励详情页 | “This reward is unavailable. Return to History to check your records.” | 读不到奖励 |
 | 奖励详情页 | “Log in to check in” | 未登录 |
 | 奖励详情页 | “See your personal 30-day calendar, daily rewards and streak progress.” | 未登录 |
@@ -788,7 +791,7 @@ VIP0 的规则如下：
 | 规则页提示 | “Rules could not be loaded. Please retry.” | 读取失败 |
 | 规则页按钮 | “Retry” | 读取失败 |
 | 规则页第 1 节标题 | “One check-in each day” | 始终 |
-| 规则页第 1 节内容 | “Your personal cycle lasts up to 30 counting days. Claim once each business day. Deposits qualify you for a reward tier. The Check in action submits the daily claim. Fully stopped days are exempt. After all make-ups are used, the next missed day ends the cycle. The following business day starts at Day 1.” | 始终 |
+| 规则页第 1 节内容 | “Your personal cycle lasts up to 30 counting days. Claim once each business day. Deposits qualify you for a reward tier. Fully stopped days are exempt. After all make-ups are used, the next missed day ends the cycle. The following business day starts at Day 1.” | 始终 |
 | 规则页第 2 节标题 | “Free or full reward” | 始终 |
 | 规则页第 2 节内容 | “Claim the free portion before reaching today’s deposit target, or claim the full reward after you meet it. Only the full reward counts toward your check-in.” | 始终 |
 | 规则页第 3 节标题 | “Automatic top-up” | 始终 |
@@ -815,7 +818,7 @@ VIP0 的规则如下：
 | 玩家端的错误提示用“sign in”“sign-in”指签到，例如“Please join the activity before signing in.”“Meet the deposit requirement before claiming this sign-in reward.”，页面其他地方都用“check in” | 未决定 |
 | 只领了免费部分的已结束日子在日历上显示“Missed”，与真正漏签的日子相同 | 未决定 |
 | 本周期补签次数用完、但仍有漏签日时，补签按钮显示“No missed day to repair”；有补签目标但今天充值没达到门槛时，次数显示“No eligible day” | 未决定 |
-| 玩家的 VIP 等级不在当前配置中（例如运营启用了新等级，还没保存每日签到配置）时，签到页按配置中最低 VIP 等级显示今日奖励和日历金额，不说明原因；签到按钮显示“Check in · Claim {amount}”，`{amount}` 为“—”，不可点击 | 未决定 |
+| 玩家的 VIP 等级不在当前配置中（例如运营启用了新等级，还没保存每日签到配置）时，签到页按配置中最低 VIP 等级显示今日奖励和日历金额，不说明原因；签到按钮显示“Claim {amount}”，`{amount}` 为“—”，不可点击 | 未决定 |
 | 访客（游客账号创建失败）看到“You are not yet eligible to check in: you do not have a VIP level.”，与是否有 VIP 等级无关 | 未决定 |
 | 免费部分已到账、充值没达到门槛时，如果活动已停用、账号处于封禁状态或充值在核对中，今日奖励区块显示“Deposit target met. Your {amount} top-up is being verified and credited.”和“Confirming your top-up…”，实际没有达到门槛 | 未决定 |
 | 系统为没有 VIP 等级的玩家准备了 VIP1 的升级条件（“VIP1 entry requirements: total deposits ≥ {deposit} and total valid wagers ≥ {wagered} (both in USD; both requirements must be met).”），玩家端没有显示 | 未决定 |
