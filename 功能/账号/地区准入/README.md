@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 没有独立页面：创建游客账号被拦截时自动显示的访问限制提示；登录注册弹窗中登录或注册被拦截时，弹窗内容换成同样的提示 |
 | 后台入口 | **系统管理 > 风控参数**（地区限制区域） |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6 |
+| 核对基线 | 2026-12-10；玩家端 feat/kan-1352-social-channels@ce8e6b91；后台 feat/kan-1352-social-channels@7cc228db；后端 feat/kan-1352-social-channels@867f2b1f |
 
 ## 目标
 
@@ -142,7 +142,7 @@
 联系客服的规则如下：
 
 - 访客点击 **Customer Service**，提示关闭，客服面板打开并显示渠道列表，见[在线客服](../../客服/在线客服/README.md) R1。客服面板关闭后，访客仍没有玩家账号时，提示重新显示（R3）。
-- 被拦截的访客没有玩家账号，在线客服对话显示“Sign in to send a message to our support team.”和 **Sign in**，访客不能发消息。渠道列表中运营启用的 **Telegram** 和 **Join Group** 在新标签页打开站外渠道，见在线客服 R2、R4。
+- 被拦截的访客没有玩家账号，在线客服对话显示“Sign in to send a message to our support team.”和 **Sign in**，访客不能发消息。渠道列表中运营启用的社媒账号在新标签页打开，见在线客服 R2、R4。
 - 访客在在线客服中点击 **Sign in** 打开登录注册弹窗时，标题下方显示创建游客账号失败的原因，底部显示 **Retry**，见注册与登录 R7。拦截原因为 VPN 或代理时显示“Your network could not be verified. Turn off your VPN or proxy, or switch networks, then try again.”，不在美国时显示“This site is only available in the United States. If you're in the United States, turn off your VPN or proxy, or switch networks, then try again.”。
 
 ### R6 登录和注册被拦截
