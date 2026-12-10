@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 没有独立页面：创建游客账号被拦截时自动显示的访问限制提示；登录注册弹窗中登录或注册被拦截时，弹窗内容换成同样的提示 |
 | 后台入口 | **系统管理 > 风控参数**（地区限制区域） |
-| 核对基线 | 2026-12-10；玩家端 feat/kan-1352-social-channels@ce8e6b91；后台 feat/kan-1352-social-channels@7cc228db；后端 feat/kan-1352-social-channels@867f2b1f |
+| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@15146562；后台 main@47e354f8；后端 main@7c23d11c |
 
 ## 目标
 
