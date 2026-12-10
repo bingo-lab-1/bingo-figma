@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/vip-club`；侧边栏 **VIP Club**；首页的轮播图、浮窗区、活动入口和 Promotions 页中跳转 VIP 俱乐部的入口；账户页和统计页的 VIP 入口 |
 | 后台入口 | **会员管理 > VIP 配置** |
-| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 feat/kan-1349-current-config@7cd50719；后端 feat/kan-1349-current-config@583f5bfd |
+| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 main@dfd7726e；后端 main@2ef8ab85 |
 
 ## 目标
 

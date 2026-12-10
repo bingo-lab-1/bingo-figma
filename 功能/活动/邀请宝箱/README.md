@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/invite-chest`（含 `/invite-chest/friends`、`/invite-chest/rewards`、`/invite-chest/rules`）；侧边栏的 **Invite & Earn**；账户中心、游戏列表页和首页的邀请宝箱入口；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为邀请宝箱的入口 |
 | 后台入口 | **活动管理 > 邀请宝箱** |
-| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 feat/kan-1349-current-config@7cd50719；后端 feat/kan-1349-current-config@583f5bfd |
+| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 main@dfd7726e；后端 main@2ef8ab85 |
 
 ## 目标
 

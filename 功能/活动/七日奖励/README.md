@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/seven-day-rewards`；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为七日奖励的入口；首页的七日奖励弹窗 |
 | 后台入口 | **活动管理 > 七日奖励** |
-| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 feat/kan-1349-current-config@7cd50719；后端 feat/kan-1349-current-config@583f5bfd |
+| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 main@dfd7726e；后端 main@2ef8ab85 |
 
 ## 目标
 

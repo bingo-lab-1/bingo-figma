@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/first-deposit-relief`；首页浮窗区、活动入口栏、侧边栏 **Casino** 分组、Promotions 页和首充破产补助弹窗中只对持有宝箱的玩家显示的入口；首页轮播图 |
 | 后台入口 | **活动管理 > 充值活动配置 > 首充破产补助** |
-| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 feat/kan-1349-current-config@7cd50719；后端 feat/kan-1349-current-config@583f5bfd |
+| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 main@dfd7726e；后端 main@2ef8ab85 |
 
 ## 目标
 

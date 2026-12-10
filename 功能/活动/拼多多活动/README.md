@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/pdd-spin`（含 `/pdd-spin/rules`）和 `/tabs/pdd-spin`；侧边栏 **Casino** 分组的 **Spin & Invite**；底部导航栏的 **Invite Spin**；账户中心的拼多多活动图片入口；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为拼多多活动的入口；拼多多活动弹窗的 **Spin now** |
 | 后台入口 | **活动管理 > 拼多多活动** |
-| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 feat/kan-1349-current-config@7cd50719；后端 feat/kan-1349-current-config@583f5bfd |
+| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@d72303c4；后台 main@dfd7726e；后端 main@2ef8ab85 |
 
 ## 目标
 
