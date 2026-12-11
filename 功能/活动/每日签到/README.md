@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/daily-check-in`；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为每日签到的入口 |
 | 后台入口 | **活动管理 > 每日签到** |
-| 核对基线 | 2026-12-10；玩家端 feat/us-ui-dev@9a7b95a6；后台 main@dfd7726e；后端 main@2ef8ab85 |
+| 核对基线 | 2026-12-11；玩家端 feat/us-ui-dev@9a7b95a6；后台 main@f1849943；后端 main@565f8f4a |
 
 ## 目标
 
