@@ -115,7 +115,7 @@
 - 有未领完的账号绑定奖励时，分区上方显示奖励横幅（R10）。
 - “PREFERENCES”分区只对后台账号显示（R13）。
 - 玩家端还没有确定玩家账号时，各行的值显示占位，所有行都不能点击，不显示奖励横幅。
-- 没有玩家账号（游客账号创建失败）时，页面顶部显示 **Log in to manage your settings**，点击打开登录注册弹窗。此时 UID 和昵称显示“—”，点击 **Nickname**、**Phone**、**Login password** 或 **Withdrawal password** 行也打开登录注册弹窗。
+- 没有玩家账号（游客账号创建失败）时，页面顶部显示 **Log in to manage your settings**，点击打开登录注册弹窗。此时 UID 和昵称显示“—”，点击 **Nickname**、**Phone** 或 **Login password** 行也打开登录注册弹窗。
 - 账号设置读取失败时，页面顶部显示“Unable to load your settings”和 **Retry**。点击 **Retry** 重新读取，再次失败时弹出错误提示。
 
 各行显示的内容和点击后的结果如下：
@@ -127,7 +127,6 @@
 | **Email** | 见下方的邮箱行规则 | 见下方的邮箱行规则 |
 | **Phone** | 有手机号时显示国家码、后 4 位和验证状态，例如 `+1 ••• ••• 0123 · Verified` 或 `+1 ••• ••• 0123 · Unverified`；没有手机号时显示“Link”。手机号奖励可领取时，行右侧另有 **Claim**（R10） | 打开手机号弹窗（R5） |
 | **Login password** | 游客账号显示“Set”；正式账号显示“Change”，登录密码奖励可领取时显示“Claim” | “Set”打开设置密码弹窗（R9），“Change”打开修改密码弹窗（R8），“Claim”领取奖励（R10） |
-| **Withdrawal password** | 始终显示“Unavailable” | 打开弹窗，只显示“Withdrawal password setup is not available yet.” |
 | **Language / 语言** | 当前语言的名称 | 打开语言弹窗（R13） |
 
 邮箱行按以下顺序决定显示内容：
@@ -460,7 +459,6 @@
 | 修改密码弹窗 | 正式账号的 **Login password** 行 | 修改登录密码（R8） |
 | 设置密码弹窗 | 游客账号的 **Login password** 行；游客账号绑定邮箱后的 **Set login password** | 验证手机号或邮箱的引导，或设置登录密码（R9） |
 | 领取结果弹窗 | 点击 **Claim** 领取成功 | 奖励金额（R10） |
-| 提现密码弹窗 | 设置页的 **Withdrawal password** 行 | 只显示“Withdrawal password setup is not available yet.” |
 | 语言弹窗 | 后台账号设置页的 **Language / 语言** 行 | 选择网站语言（R13） |
 | 奖励规则页 `/account/settings/rules` | 设置页奖励横幅的 **Rules** | 账号绑定奖励的规则（R11） |
 | 登录注册弹窗 | 没有玩家账号时：账户页的功能入口、设置页的 **Log in to manage your settings** 和各行；游客账号的 **Switch account** | 见[注册与登录](../注册与登录/README.md) |
@@ -524,21 +522,20 @@
 | 奖励横幅链接 | “Rules” | 有未领完的奖励 |
 | 分区标题 | “ACCOUNT DETAILS”“SECURITY” | 始终 |
 | 分区标题 | “PREFERENCES” | 后台账号 |
-| 行名 | “UID”“Nickname”“Email”“Phone”“Login password”“Withdrawal password” | 始终 |
+| 行名 | “UID”“Nickname”“Email”“Phone”“Login password” | 始终 |
 | 行名 | “Language / 语言” | 后台账号 |
 | 行值 | “Link” | 没有手机号；或没有邮箱且站点能发送邮件 |
 | 行值 | “Verified”“Unverified” | 有手机号，接在掩码号码和“ · ”之后 |
 | 行值 | “Set” | 游客账号的 **Login password** 行 |
 | 行值 | “Change” | 正式账号的 **Login password** 行 |
 | 行值 | “Claim” | **Email** 或 **Login password** 行的奖励可领取 |
-| 行值 | “Unavailable” | **Withdrawal password** 行；邮箱不可绑定 |
+| 行值 | “Unavailable” | 邮箱不可绑定 |
 | 行值 | “English”“中文” | 后台账号的 **Language / 语言** 行 |
 | 行右侧按钮 | “Claim” | 手机号奖励可领取 |
 | 奖励行 | “+{amount} bonus” | 奖励可获得 |
 | 奖励行 | “+{amount} bonus · Link email first” | 登录密码奖励需先绑定邮箱 |
 | 奖励行 | “+{amount} bonus · {email}” | 邮箱奖励可领取 |
 | 弹窗关闭按钮（读屏） | “Close” | 打开弹窗 |
-| 提现密码弹窗 | “Withdrawal password setup is not available yet.” | 点击 **Withdrawal password** 行 |
 | 领取结果标题 | “Bonus claimed” | 领取成功 |
 | 结果说明 | “Bonus added to your balance.” | 领取成功，或绑定邮箱、设置密码后自动领取成功 |
 | 结果按钮 | “Done” | 领取成功；正式账号绑定邮箱后；设置密码后 |
@@ -648,7 +645,7 @@
 | 设置读取失败后点击 **Retry** 再次失败时，提示“Unable to save. Please try again.”，说的是保存而不是读取 | 未决定 |
 | 同一种手机号格式错误有三种文案：设置页和提现弹窗为“Enter a valid US phone number.”，登录注册弹窗为“Enter a valid US phone number. Canadian and other +1 numbers are not supported.”，系统返回“Enter a valid United States phone number” | 未决定 |
 | 账号已保存的手机号不是有效的美国号码时，手机号弹窗的输入框为空且不能修改，玩家无法验证，也就无法提现 | 未决定 |
-| **Withdrawal password** 行始终显示“Unavailable”，打开后只有“Withdrawal password setup is not available yet.”，玩家端没有提现密码功能 | 未决定 |
+| 玩家端没有提现密码功能，设置页的 **Withdrawal password** 行始终显示“Unavailable”，打开后只有“Withdrawal password setup is not available yet.” | 设置页不显示这一行 |
 | 账户页快捷入口 **Rewards** 打开 Promotions 页 `/promotions`，与奖励记录页 `/account/rewards`（标题“Rewards history”）名称相近，容易混淆 | 未决定 |
 | 修改邮箱的确认链接或验证链接无效、过期时，浏览器回到设置页，但设置页不显示任何错误 | 未决定 |
 | 绑定邮箱和游客账号设置密码后，玩家端自动领取对应奖励；验证手机号后不自动领取，玩家还要点击 **Claim** | 未决定 |
