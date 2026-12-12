@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | `/daily-check-in`；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为每日签到的入口 |
 | 后台入口 | **活动管理 > 每日签到** |
-| 核对基线 | 2026-12-11；玩家端 feat/us-ui-dev@9a7b95a6；后台 main@f1849943；后端 main@565f8f4a |
+| 核对基线 | 2026-12-13；玩家端 feat/us-ui-dev@35694668；后台 main@83b36b0e；后端 main@74291158 |
 
 ## 目标
 
@@ -406,7 +406,7 @@ VIP0 的规则如下：
 
 - 玩家端为每次签到或补签生成一个请求标识，保存在当前浏览器中。得到明确结果（受理或拒绝）后丢弃。
 - 网络中断、服务异常等原因没有得到明确结果时，玩家端保留请求标识，显示“Your claim result is not confirmed yet. Please check its status again.”和 **Check or retry saved request**。玩家点击后，玩家端用同一请求标识重新提交。
-- 有保存的请求时，签到按钮显示“Checking your reward…”，签到和补签按钮都不可点击，玩家端不生成新的请求。
+- 有保存的请求、请求正在发送，或读到的签到状态里还没有刚受理的这次请求时，签到按钮显示“Checking your reward…”，签到和补签按钮都不可点击，玩家端不生成新的请求。
 - 系统收到同一玩家已受理过的请求标识时，返回首次结果，不重复发奖。同一请求标识用于不同的动作或不同的补签日期时，提示“This request ID was used for another action. Please refresh and try again.”。
 - 同一天只受理一个签到请求；补签每个业务日只受理一个。被拒绝的请求不占用。
 - 请求等待核对时（R8、R10），系统在条件满足后自动继续处理，玩家不需要重新提交。
@@ -745,7 +745,7 @@ VIP0 的规则如下：
 | 区块底部 | “Wagering requirements apply to the amount credited” | 其他情况 |
 | 结果提示 | “You have joined. Receive the full daily reward to complete today’s check-in.” | 参与成功 |
 | 结果提示 | “Your claim result is not confirmed yet. Please check its status again.” | 签到或补签没有得到明确结果 |
-| 结果按钮 | “Check or retry saved request” | 有保存的请求 |
+| 结果按钮 | “Check or retry saved request” | 有保存的请求，且这次请求没有在发送中 |
 | 结果提示 | “No saved request. Your records have been refreshed.” | 重试时已没有保存的请求 |
 | 结果提示 | “Unable to read your previous claim. Please refresh the page and try again.” | 读取保存的请求失败 |
 | 结果提示 | “This service is unavailable. Please refresh before trying again.” | 操作后重新读取签到状态失败 |
